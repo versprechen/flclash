@@ -275,6 +275,50 @@ const main = (config) => {
 
   };
 
+  // 分组图标：图标 PNG 放在本仓库 icons/ 目录下
+  const iconBaseURL =
+    "https://cdn.jsdelivr.net/gh/versprechen/flclash@main/icons/";
+
+  const groupIcons = {
+
+    "一键代理": "Proxy.png",
+    "国内直连": "China.png",
+
+    "AI": "AI.png",
+    "YouTube": "YouTube.png",
+    "Google": "Google.png",
+    "GitHub": "GitHub.png",
+    "网络检测": "Network-test.png",
+    "Netflix": "Netflix.png",
+    "Spotify": "Spotify.png",
+    "Steam": "Steam.png",
+    "Telegram": "Telegram.png",
+    "TikTok": "TikTok.png",
+    "Apple": "Apple.png",
+    "Microsoft": "Microsoft.png",
+
+    "香港": "Hong_Kong.png",
+    "台湾": "Taiwan.png",
+    "日本": "Japan.png",
+    "新加坡": "Singapore.png",
+    "韩国": "Korea.png",
+    "美国": "United_States.png",
+    "加拿大": "Other.png",
+    "英国": "Other.png",
+    "其他地区": "Other.png"
+
+  };
+
+  function getGroupIcon(name) {
+
+    if (!groupIcons[name]) {
+      return undefined;
+    }
+
+    return iconBaseURL + groupIcons[name];
+
+  }
+
   // ================================================================
   // 10. 分组识别
   // ================================================================
@@ -780,7 +824,7 @@ const main = (config) => {
       return;
     }
 
-    regionGroups.push({
+    const regionGroup = {
 
       "name": region,
       "type": "url-test",
@@ -793,7 +837,15 @@ const main = (config) => {
       "max-failed-times": 3,
       "expected-status": 204
 
-    });
+    };
+
+    const icon = getGroupIcon(region);
+
+    if (icon) {
+      regionGroup["icon"] = icon;
+    }
+
+    regionGroups.push(regionGroup);
 
   });
 
@@ -813,6 +865,12 @@ const main = (config) => {
 
   };
 
+  const domesticIcon = getGroupIcon("国内直连");
+
+  if (domesticIcon) {
+    domesticDirectGroup["icon"] = domesticIcon;
+  }
+
   const mainSelector = {
 
     "name": "一键代理",
@@ -822,6 +880,12 @@ const main = (config) => {
     ])
 
   };
+
+  const mainIcon = getGroupIcon("一键代理");
+
+  if (mainIcon) {
+    mainSelector["icon"] = mainIcon;
+  }
 
   // ================================================================
   // 16. 业务分组
@@ -852,7 +916,7 @@ const main = (config) => {
 
     }
 
-    return {
+    const group = {
 
       "name": name,
       "type": "select",
@@ -861,6 +925,14 @@ const main = (config) => {
       ])
 
     };
+
+    const icon = getGroupIcon(name);
+
+    if (icon) {
+      group["icon"] = icon;
+    }
+
+    return group;
 
   }
 
