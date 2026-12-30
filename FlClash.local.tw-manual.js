@@ -810,6 +810,9 @@ const main = (config) => {
 
   ];
 
+  // 台湾组模式开关：true=手动选择(select)，false=自动测速(url-test)
+  const TW_MANUAL = true;
+
   // ================================================================
   // 14. 地区 url-test 分组
   // ================================================================
@@ -824,7 +827,7 @@ const main = (config) => {
       return;
     }
 
-    const regionGroup = region === "台湾" ? {
+    const regionGroup = (region === "台湾" && TW_MANUAL) ? {
 
       "name": region,
       "type": "select",
