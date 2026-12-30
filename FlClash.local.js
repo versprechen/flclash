@@ -810,6 +810,19 @@ const main = (config) => {
 
   ];
 
+  // 地区组模式开关：true=手动选择(select)，false=自动测速(url-test)
+  const MANUAL_REGIONS = {
+    "台湾": false,
+    "香港": false,
+    "日本": false,
+    "新加坡": false,
+    "韩国": false,
+    "美国": false,
+    "加拿大": false,
+    "英国": false,
+    "其他地区": false
+  };
+
   // ================================================================
   // 14. 地区 url-test 分组
   // ================================================================
@@ -824,7 +837,13 @@ const main = (config) => {
       return;
     }
 
-    const regionGroup = {
+    const regionGroup = MANUAL_REGIONS[region] ? {
+
+      "name": region,
+      "type": "select",
+      "proxies": nodes
+
+    } : {
 
       "name": region,
       "type": "url-test",
