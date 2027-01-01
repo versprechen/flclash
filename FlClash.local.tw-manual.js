@@ -55,9 +55,9 @@ const main = (config) => {
   ];
 
   const foreignDns = [
-    "https://cloudflare-dns.com/dns-query",
-    "https://dns.google/dns-query"
-  ];
+    "https://cloudflare-dns.com/dns-query#一键代理",
+    "https://dns.google/dns-query#一键代理"
+  ]; // 2027-01-02 境外 DoH 改走代理：直连被重置导致 UDP 解析失败、字幕切换超时，可回溯
 
   config["dns"] = {
     "enable": true,
