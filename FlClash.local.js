@@ -22,7 +22,7 @@ const main = (config) => {
   config["mixed-port"] = 7890;
   config["mode"] = "rule";
   config["unified-delay"] = true;
-  config["tcp-concurrent"] = true;
+  config["tcp-concurrent"] = false; // 原为 true，2027-01-02 为排查节点拨号间歇超时（字幕加载出错）改，可回溯
   config["log-level"] = "error";
 
   // 关闭 IPv6，避免 IPv4 / IPv6 出口不一致
@@ -102,7 +102,7 @@ const main = (config) => {
       "geosite:geolocation-!cn": foreignDns
     },
 
-    "proxy-server-nameserver": ["119.29.29.29", "223.5.5.5"], // 节点域名解析与小火箭对齐用普通 DNS（原为 domesticDns 加密 DoH，2027-01-02 为排查字幕超时改，可回溯）
+    "proxy-server-nameserver": domesticDns,
     "direct-nameserver": domesticDns,
 
     "fallback": foreignDns,
