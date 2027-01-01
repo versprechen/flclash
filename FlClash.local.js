@@ -55,9 +55,9 @@ const main = (config) => {
   ];
 
   const foreignDns = [
-    "https://1.1.1.1/dns-query#一键代理",
-    "https://8.8.8.8/dns-query#一键代理"
-  ]; // 2027-01-02 境外 DoH 改走代理：直连被重置导致 UDP 解析失败、字幕切换超时，可回溯
+    "https://dns.alidns.com/dns-query",
+    "https://doh.pub/dns-query"
+  ]; // 2027-01-02 境外域名改用国内 DoH 解析：Cloudflare/Google DoH 直连被重置、走节点也超时（日志实据），导致 UDP 解析失败、字幕切换超时，可回溯
 
   config["dns"] = {
     "enable": true,
@@ -1007,7 +1007,7 @@ const main = (config) => {
     // 拒绝 QUIC（UDP 443），避免节点 UDP 转发不稳导致卡死/断联
     // 如果你的节点 UDP 很好、需要 HTTP/3，可以删掉这一行
     // --------------------------------------------------------------
-    // "AND,((NETWORK,UDP),(DST-PORT,443)),REJECT", // 2027-01-02 停用：与小火箭对齐放行 QUIC，排查 YouTube 切换字幕超时，可回溯
+    "AND,((NETWORK,UDP),(DST-PORT,443)),REJECT", // 恢复启用 2027-01-02
 
     // --------------------------------------------------------------
     // 网络检测
