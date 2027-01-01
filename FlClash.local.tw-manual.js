@@ -102,7 +102,7 @@ const main = (config) => {
       "geosite:geolocation-!cn": foreignDns
     },
 
-    "proxy-server-nameserver": domesticDns,
+    "proxy-server-nameserver": ["119.29.29.29", "223.5.5.5"], // 节点域名解析与小火箭对齐用普通 DNS（原为 domesticDns 加密 DoH，2027-01-02 为排查字幕超时改，可回溯）
     "direct-nameserver": domesticDns,
 
     "fallback": foreignDns,
