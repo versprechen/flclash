@@ -1,4 +1,4 @@
-// 最后修改时间：2027-01-02 14:53 CST（测试版：DNS 走手动选择组）
+// 最后修改时间：2027-01-02 15:00 CST（测试版：DNS 组手动/自动开关）
 // ============================================================
 // FlClash 本地扩展（自包含版）
 //
@@ -967,11 +967,24 @@ const main = (config) => {
   // 17. 最终分组
   // ================================================================
 
-  // DNS 专用手动选择组：装全部真实节点，自己选哪个节点做 DNS 出口
-  const dnsManualGroup = {
+  // DNS 组开关：true=手动选择(select)，false=自动测速(url-test)
+  const DNS_MANUAL = true;
+
+  const dnsManualGroup = DNS_MANUAL ? {
     "name": "DNS手动",
     "type": "select",
     "proxies": proxyNames.slice()
+  } : {
+    "name": "DNS手动",
+    "type": "url-test",
+    "proxies": proxyNames.slice(),
+    "url": "https://www.gstatic.com/generate_204",
+    "interval": 300,
+    "timeout": 5000,
+    "tolerance": 50,
+    "lazy": true,
+    "max-failed-times": 3,
+    "expected-status": 204
   };
 
   config["proxy-groups"] =
