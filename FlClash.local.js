@@ -1,4 +1,4 @@
-// 最后修改时间：2027-01-02 14:14 CST
+// 最后修改时间：2027-01-02 14:21 CST
 // ============================================================
 // FlClash 本地扩展（自包含版）
 //
@@ -8,7 +8,8 @@
 //   - 所有代理组默认优先台湾
 //   - Meta / Muse 相关域名统一归入 AI 组，避免同一会话被拆到不同出口
 //   - 忽略机场塞进订阅里的流量/到期/官网等信息节点
-//   - UDP 443（QUIC）直接拒绝，避免节点 UDP 不稳导致页面/长连接卡死
+//   - 不全局拒绝 QUIC（会挡 YouTube 自动翻译字幕，2027-01-02 实测）
+//   - 境外域名用 CF/Google DoH（IP 形式经台湾组查询），国内域名用阿里/腾讯 DoH
 //   - 保留本机 FlClash 已验证的优化：fake-ip 198.18.0.1/16、msft 域名直连解析
 //
 // 用法：放到 FlClash「扩展脚本」里即可；也可以放进自己的仓库当远程脚本用。
@@ -55,15 +56,21 @@ const main = (config) => {
     "https://doh.pub/dns-query"
   ];
 
-  const foreignDns = [
+  // 订阅里没有台湾节点时退回 doh.pub，避免 #台湾 指向不存在的组导致境外解析全挂
+  const hasTaiwanNode = (Array.isArray(config["proxies"]) ? config["proxies"] : [])
+    .some((p) => p && p.name && /台湾|台灣|\bTW\b|TPE|KHH|TSA|Taiwan|Taipei/i.test(String(p.name)));
+
+  const foreignDns = hasTaiwanNode ? [
     "https://1.1.1.1/dns-query#台湾",
     "https://8.8.8.8/dns-query#台湾"
+  ] : [
+    "https://doh.pub/dns-query"
   ]; // 2027-01-02 实测：CF/Google DoH 用 IP 形式经台湾组查询+respect-rules，iOS Clash 自动翻译字幕成功；域名形式直连被重置、指定一键代理套娃组超时；阿里 DoH 对境外域名间歇返回污染 IP，不要加回
 
   config["dns"] = {
     "enable": true,
     "respect-rules": true,
-    "listen": "0.0.0.0:53",
+    "listen": "127.0.0.1:53",
     "prefer-h3": false,
     "ipv6": false,
     "enhanced-mode": "fake-ip",
@@ -104,29 +111,9 @@ const main = (config) => {
       "geosite:geolocation-!cn": foreignDns
     },
 
-    "proxy-server-nameserver": domesticDns,
+    "proxy-server-nameserver": ["https://doh.pub/dns-query"], // 节点域名只用腾讯解析，阿里对境外域名返回过假 IP
     "direct-nameserver": domesticDns,
 
-    "fallback": foreignDns,
-
-    "fallback-filter": {
-      "geoip": true,
-      "geoip-code": "CN",
-      "geosite": [
-        "gfw"
-      ],
-      "domain": [
-        "+.google.com",
-        "+.googleapis.com",
-        "+.googlevideo.com",
-        "+.youtube.com",
-        "+.github.com",
-        "+.openai.com",
-        "+.chatgpt.com",
-        "+.anthropic.com",
-        "+.claude.ai"
-      ]
-    }
   };
 
   // ================================================================
@@ -1009,7 +996,7 @@ const main = (config) => {
     // 拒绝 QUIC（UDP 443），避免节点 UDP 转发不稳导致卡死/断联
     // 如果你的节点 UDP 很好、需要 HTTP/3，可以删掉这一行
     // --------------------------------------------------------------
-    // "AND,((NETWORK,UDP),(DST-PORT,443)),REJECT", // 2027-01-02 停用：全局拒绝 QUIC 会挡住 www.youtube.com 的自动翻译字幕请求（小火箭只拒绝 googlevideo/youtubei 的 UDP、放行 www.youtube.com）；DNS 已改 doh.pub 后 UDP 解析可通，可回溯
+    // "AND,((NETWORK,UDP),(DST-PORT,443)),REJECT", // 2027-01-02 停用：全局拒绝 QUIC 会挡住 www.youtube.com 的自动翻译字幕请求（小火箭只拒绝 googlevideo/youtubei 的 UDP、放行 www.youtube.com）；境外 DNS 已改 CF/Google DoH 经台湾组查询，可回溯
 
     // --------------------------------------------------------------
     // 网络检测
