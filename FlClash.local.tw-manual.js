@@ -1,4 +1,3 @@
-// 最后修改时间：2027-01-02 14:14 CST
 // ============================================================
 // FlClash 本地扩展（自包含版）
 //
@@ -56,13 +55,12 @@ const main = (config) => {
   ];
 
   const foreignDns = [
-    "https://1.1.1.1/dns-query#台湾",
-    "https://8.8.8.8/dns-query#台湾"
-  ]; // 2027-01-02 实测：CF/Google DoH 用 IP 形式经台湾组查询+respect-rules，iOS Clash 自动翻译字幕成功；域名形式直连被重置、指定一键代理套娃组超时；阿里 DoH 对境外域名间歇返回污染 IP，不要加回
+    "https://cloudflare-dns.com/dns-query",
+    "https://dns.google/dns-query"
+  ];
 
   config["dns"] = {
     "enable": true,
-    "respect-rules": true,
     "listen": "0.0.0.0:53",
     "prefer-h3": false,
     "ipv6": false,
@@ -1009,7 +1007,7 @@ const main = (config) => {
     // 拒绝 QUIC（UDP 443），避免节点 UDP 转发不稳导致卡死/断联
     // 如果你的节点 UDP 很好、需要 HTTP/3，可以删掉这一行
     // --------------------------------------------------------------
-    // "AND,((NETWORK,UDP),(DST-PORT,443)),REJECT", // 2027-01-02 停用：全局拒绝 QUIC 会挡住 www.youtube.com 的自动翻译字幕请求（小火箭只拒绝 googlevideo/youtubei 的 UDP、放行 www.youtube.com）；DNS 已改 doh.pub 后 UDP 解析可通，可回溯
+    "AND,((NETWORK,UDP),(DST-PORT,443)),REJECT",
 
     // --------------------------------------------------------------
     // 网络检测
