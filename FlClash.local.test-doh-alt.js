@@ -1,4 +1,4 @@
-// 最后修改时间：2027-01-02 14:06 CST（测试版：CF/Google DoH 用 IP 形式走台湾组+遵循规则）
+// 最后修改时间：2027-01-02 14:14 CST
 // ============================================================
 // FlClash 本地扩展（自包含版）
 //
@@ -58,7 +58,7 @@ const main = (config) => {
   const foreignDns = [
     "https://1.1.1.1/dns-query#台湾",
     "https://8.8.8.8/dns-query#台湾"
-  ]; // 测试版 2027-01-02：按 Clash 官方推荐写法，CF/Google DoH 用 IP 形式经一键代理查询+respect-rules；正式版 foreignDns 只用 doh.pub（标签 known-good-2027-01-02）
+  ]; // 2027-01-02 实测：CF/Google DoH 用 IP 形式经台湾组查询+respect-rules，iOS Clash 自动翻译字幕成功；域名形式直连被重置、指定一键代理套娃组超时；阿里 DoH 对境外域名间歇返回污染 IP，不要加回
 
   config["dns"] = {
     "enable": true,
