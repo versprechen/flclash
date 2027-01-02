@@ -1,4 +1,4 @@
-// 最后修改时间：2027-01-02 15:00 CST（测试版：DNS 组手动/自动开关）
+// 最后修改时间：2027-01-02 15:01 CST（测试版：DNS 组内加自动测速组）
 // ============================================================
 // FlClash 本地扩展（自包含版）
 //
@@ -970,10 +970,24 @@ const main = (config) => {
   // DNS 组开关：true=手动选择(select)，false=自动测速(url-test)
   const DNS_MANUAL = true;
 
+  // DNS 组内嵌的自动测速组：装全部真实节点，自动挑最快可用
+  const dnsAutoInnerGroup = {
+    "name": "DNS自动测速",
+    "type": "url-test",
+    "proxies": proxyNames.slice(),
+    "url": "https://www.gstatic.com/generate_204",
+    "interval": 300,
+    "timeout": 5000,
+    "tolerance": 50,
+    "lazy": true,
+    "max-failed-times": 3,
+    "expected-status": 204
+  };
+
   const dnsManualGroup = DNS_MANUAL ? {
     "name": "DNS手动",
     "type": "select",
-    "proxies": proxyNames.slice()
+    "proxies": ["DNS自动测速"].concat(proxyNames)
   } : {
     "name": "DNS手动",
     "type": "url-test",
@@ -990,7 +1004,7 @@ const main = (config) => {
   config["proxy-groups"] =
 
     finalPreservedGroups
-      .concat([dnsManualGroup])
+      .concat([dnsAutoInnerGroup, dnsManualGroup])
       .concat(businessGroups)
       .concat(regionGroups)
       .concat([
