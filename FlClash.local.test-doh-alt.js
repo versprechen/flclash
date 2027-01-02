@@ -1,4 +1,4 @@
-// 最后修改时间：2027-01-02 14:01 CST（测试版：CF/Google DoH 用 IP 形式走代理+遵循规则）
+// 最后修改时间：2027-01-02 14:06 CST（测试版：CF/Google DoH 用 IP 形式走台湾组+遵循规则）
 // ============================================================
 // FlClash 本地扩展（自包含版）
 //
@@ -56,8 +56,8 @@ const main = (config) => {
   ];
 
   const foreignDns = [
-    "https://1.1.1.1/dns-query#一键代理",
-    "https://8.8.8.8/dns-query#一键代理"
+    "https://1.1.1.1/dns-query#台湾",
+    "https://8.8.8.8/dns-query#台湾"
   ]; // 测试版 2027-01-02：按 Clash 官方推荐写法，CF/Google DoH 用 IP 形式经一键代理查询+respect-rules；正式版 foreignDns 只用 doh.pub（标签 known-good-2027-01-02）
 
   config["dns"] = {
