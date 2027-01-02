@@ -1,4 +1,4 @@
-// 最后修改时间：2027-01-02 02:46 CST
+// 最后修改时间：2027-01-02 12:26 CST
 // ============================================================
 // FlClash 本地扩展（自包含版）
 //
@@ -56,9 +56,8 @@ const main = (config) => {
   ];
 
   const foreignDns = [
-    "https://dns.alidns.com/dns-query",
     "https://doh.pub/dns-query"
-  ]; // 2027-01-02 境外域名改用国内 DoH 解析：Cloudflare/Google DoH 直连被重置、走节点也超时（日志实据），导致 UDP 解析失败、字幕切换超时，可回溯
+  ]; // 2027-01-02 境外域名只用腾讯 DoH：阿里 DoH 对 youtube/facebook 等境外域名间歇返回污染 IP（实测 www.youtube.com 返回 31.13.92.37、i.ytimg.com 返回 104.244.42.197），腾讯 DoH 返回正确；Cloudflare/Google DoH 直连被重置、走节点也超时，可回溯
 
   config["dns"] = {
     "enable": true,
