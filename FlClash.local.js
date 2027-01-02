@@ -1,4 +1,4 @@
-// 最后修改时间：2027-01-02 13:14 CST
+// 最后修改时间：2027-01-02 13:23 CST
 // ============================================================
 // FlClash 本地扩展（自包含版）
 //
@@ -23,7 +23,7 @@ const main = (config) => {
   config["mixed-port"] = 7890;
   config["mode"] = "rule";
   config["unified-delay"] = true;
-  config["tcp-concurrent"] = false; // 原为 true，2027-01-02 为排查节点拨号间歇超时（字幕加载出错）改，可回溯
+  config["tcp-concurrent"] = true;
   config["log-level"] = "error";
 
   // 关闭 IPv6，避免 IPv4 / IPv6 出口不一致
