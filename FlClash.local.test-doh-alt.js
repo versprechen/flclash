@@ -1,4 +1,4 @@
-// 最后修改时间：2027-01-02 14:31 CST
+// 最后修改时间：2027-01-02 14:47 CST
 // ============================================================
 // FlClash 本地扩展（自包含版）
 //
@@ -62,7 +62,9 @@ const main = (config) => {
 
   const foreignDns = hasTaiwanNode ? [
     "https://1.1.1.1/dns-query#台湾",
-    "https://8.8.8.8/dns-query#台湾"
+    "https://8.8.8.8/dns-query#台湾",
+    "https://9.9.9.9/dns-query#台湾",
+    "https://94.140.14.14/dns-query#台湾"
   ] : [
     "https://doh.pub/dns-query"
   ]; // 2027-01-02 实测：CF/Google DoH 用 IP 形式经台湾组查询+respect-rules，iOS Clash 自动翻译字幕成功；域名形式直连被重置、指定一键代理套娃组超时；阿里 DoH 对境外域名间歇返回污染 IP，不要加回
