@@ -1,4 +1,4 @@
-// 最后修改时间：2027-01-02 13:59 CST（测试版已回溯为正式版内容：境外域名只用 doh.pub）
+// 最后修改时间：2027-01-02 14:01 CST（测试版：CF/Google DoH 用 IP 形式走代理+遵循规则）
 // ============================================================
 // FlClash 本地扩展（自包含版）
 //
@@ -56,11 +56,13 @@ const main = (config) => {
   ];
 
   const foreignDns = [
-    "https://doh.pub/dns-query"
-  ]; // 2027-01-02 境外域名只用腾讯 DoH：阿里 DoH 对 youtube/facebook 等境外域名间歇返回污染 IP（实测 www.youtube.com 返回 31.13.92.37、i.ytimg.com 返回 104.244.42.197），腾讯 DoH 返回正确；Cloudflare/Google DoH 直连被重置、走节点也超时，可回溯
+    "https://1.1.1.1/dns-query#一键代理",
+    "https://8.8.8.8/dns-query#一键代理"
+  ]; // 测试版 2027-01-02：按 Clash 官方推荐写法，CF/Google DoH 用 IP 形式经一键代理查询+respect-rules；正式版 foreignDns 只用 doh.pub（标签 known-good-2027-01-02）
 
   config["dns"] = {
     "enable": true,
+    "respect-rules": true,
     "listen": "0.0.0.0:53",
     "prefer-h3": false,
     "ipv6": false,
