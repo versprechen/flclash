@@ -1,4 +1,4 @@
-// 最后修改时间：2027-01-02 14:47 CST
+// 最后修改时间：2027-01-02 14:53 CST（测试版：DNS 走手动选择组）
 // ============================================================
 // FlClash 本地扩展（自包含版）
 //
@@ -56,15 +56,15 @@ const main = (config) => {
     "https://doh.pub/dns-query"
   ];
 
-  // 订阅里没有台湾节点时退回 doh.pub，避免 #台湾 指向不存在的组导致境外解析全挂
+  // 订阅里没有台湾节点时退回 doh.pub，避免 #DNS手动 指向不存在的组导致境外解析全挂
   const hasTaiwanNode = (Array.isArray(config["proxies"]) ? config["proxies"] : [])
     .some((p) => p && p.name && /台湾|台灣|\bTW\b|TPE|KHH|TSA|Taiwan|Taipei/i.test(String(p.name)));
 
   const foreignDns = hasTaiwanNode ? [
-    "https://1.1.1.1/dns-query#台湾",
-    "https://8.8.8.8/dns-query#台湾",
-    "https://9.9.9.9/dns-query#台湾",
-    "https://94.140.14.14/dns-query#台湾"
+    "https://1.1.1.1/dns-query#DNS手动",
+    "https://8.8.8.8/dns-query#DNS手动",
+    "https://9.9.9.9/dns-query#DNS手动",
+    "https://94.140.14.14/dns-query#DNS手动"
   ] : [
     "https://doh.pub/dns-query"
   ]; // 2027-01-02 实测：CF/Google DoH 用 IP 形式经台湾组查询+respect-rules，iOS Clash 自动翻译字幕成功；域名形式直连被重置、指定一键代理套娃组超时；阿里 DoH 对境外域名间歇返回污染 IP，不要加回
@@ -967,9 +967,17 @@ const main = (config) => {
   // 17. 最终分组
   // ================================================================
 
+  // DNS 专用手动选择组：装全部真实节点，自己选哪个节点做 DNS 出口
+  const dnsManualGroup = {
+    "name": "DNS手动",
+    "type": "select",
+    "proxies": proxyNames.slice()
+  };
+
   config["proxy-groups"] =
 
     finalPreservedGroups
+      .concat([dnsManualGroup])
       .concat(businessGroups)
       .concat(regionGroups)
       .concat([
