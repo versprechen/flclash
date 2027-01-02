@@ -1,4 +1,4 @@
-// 最后修改时间：2027-01-02 13:52 CST（测试版：境外 DoH 换 Quad9/AdGuard 直连）
+// 最后修改时间：2027-01-02 13:55 CST（测试版：境外 DoH 走代理+写死 IP+遵循规则）
 // ============================================================
 // FlClash 本地扩展（自包含版）
 //
@@ -56,12 +56,19 @@ const main = (config) => {
   ];
 
   const foreignDns = [
-    "https://dns.quad9.net/dns-query",
-    "https://dns.adguard-dns.com/dns-query"
-  ]; // 测试版 2027-01-02：境外 DoH 换 Quad9/AdGuard 直连，验证是否被封；正式版 foreignDns 只用 doh.pub（标签 known-good-2027-01-02）
+    "https://cloudflare-dns.com/dns-query#一键代理",
+    "https://dns.google/dns-query#一键代理"
+  ]; // 测试版 2027-01-02：境外 DoH 走代理+hosts 写死 IP+respect-rules；正式版 foreignDns 只用 doh.pub（标签 known-good-2027-01-02）
+
+  config["hosts"] = Object.assign({}, config["hosts"], {
+    "cloudflare-dns.com": ["104.16.249.249", "104.16.248.249"],
+    "dns.google": ["8.8.8.8", "8.8.4.4"]
+  });
 
   config["dns"] = {
     "enable": true,
+    "use-hosts": true,
+    "respect-rules": true,
     "listen": "0.0.0.0:53",
     "prefer-h3": false,
     "ipv6": false,
